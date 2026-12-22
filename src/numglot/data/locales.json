@@ -1,0 +1,310 @@
+{
+ "meta": {
+  "source": "Unicode CLDR 49 via Babel 2.19.0"
+ },
+ "locales": {
+  "en": {
+   "name": "English",
+   "word": "Answer",
+   "word_source": "openai/simple-evals",
+   "full_stop": ".",
+   "indian_grouping": false,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ".",
+     "group": ",",
+     "minus": "-"
+    }
+   }
+  },
+  "bn": {
+   "name": "Bangla",
+   "word": "উত্তর",
+   "word_source": "openai/simple-evals",
+   "full_stop": "।",
+   "indian_grouping": true,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ".",
+     "group": ",",
+     "minus": "-"
+    },
+    "native": {
+     "digits": "০১২৩৪৫৬৭৮৯",
+     "decimal": ".",
+     "group": ",",
+     "minus": "-"
+    }
+   }
+  },
+  "de": {
+   "name": "German",
+   "word": "Antwort",
+   "word_source": "openai/simple-evals",
+   "full_stop": ".",
+   "indian_grouping": false,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ",",
+     "group": ".",
+     "minus": "-"
+    }
+   }
+  },
+  "es": {
+   "name": "Spanish",
+   "word": "Respuesta",
+   "word_source": "openai/simple-evals",
+   "full_stop": ".",
+   "indian_grouping": false,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ",",
+     "group": ".",
+     "minus": "-"
+    }
+   }
+  },
+  "fr": {
+   "name": "French",
+   "word": "Réponse",
+   "word_source": "openai/simple-evals",
+   "full_stop": ".",
+   "indian_grouping": false,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ",",
+     "group": " ",
+     "minus": "-"
+    }
+   }
+  },
+  "ja": {
+   "name": "Japanese",
+   "word": "答え",
+   "word_source": "openai/simple-evals",
+   "full_stop": "。",
+   "indian_grouping": false,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ".",
+     "group": ",",
+     "minus": "-"
+    },
+    "fullwidth": {
+     "digits": "０１２３４５６７８９",
+     "decimal": ".",
+     "group": ",",
+     "minus": "-"
+    }
+   }
+  },
+  "ru": {
+   "name": "Russian",
+   "word": "Ответ",
+   "word_source": "openai/simple-evals",
+   "full_stop": ".",
+   "indian_grouping": false,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ",",
+     "group": " ",
+     "minus": "-"
+    }
+   }
+  },
+  "sw": {
+   "name": "Swahili",
+   "word": "Jibu",
+   "word_source": "openai/simple-evals",
+   "full_stop": ".",
+   "indian_grouping": false,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ".",
+     "group": ",",
+     "minus": "-"
+    }
+   }
+  },
+  "te": {
+   "name": "Telugu",
+   "word": "సమాధానం",
+   "word_source": "openai/simple-evals",
+   "full_stop": ".",
+   "indian_grouping": true,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ".",
+     "group": ",",
+     "minus": "-"
+    },
+    "native": {
+     "digits": "౦౧౨౩౪౫౬౭౮౯",
+     "decimal": ".",
+     "group": ",",
+     "minus": "-"
+    }
+   }
+  },
+  "th": {
+   "name": "Thai",
+   "word": "คำตอบ",
+   "word_source": "openai/simple-evals",
+   "full_stop": ".",
+   "indian_grouping": false,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ".",
+     "group": ",",
+     "minus": "-"
+    },
+    "native": {
+     "digits": "๐๑๒๓๔๕๖๗๘๙",
+     "decimal": ".",
+     "group": ",",
+     "minus": "-"
+    }
+   }
+  },
+  "zh": {
+   "name": "Chinese",
+   "word": "答案",
+   "word_source": "openai/simple-evals",
+   "full_stop": "。",
+   "indian_grouping": false,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ".",
+     "group": ",",
+     "minus": "-"
+    },
+    "fullwidth": {
+     "digits": "０１２３４５６７８９",
+     "decimal": ".",
+     "group": ",",
+     "minus": "-"
+    }
+   }
+  },
+  "it": {
+   "name": "Italian",
+   "word": "Risposta",
+   "word_source": "numglot, awaiting native review",
+   "full_stop": ".",
+   "indian_grouping": false,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ",",
+     "group": ".",
+     "minus": "-"
+    }
+   }
+  },
+  "fa": {
+   "name": "Persian",
+   "word": "پاسخ",
+   "word_source": "numglot, awaiting native review",
+   "full_stop": ".",
+   "indian_grouping": false,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ".",
+     "group": ",",
+     "minus": "‎−"
+    },
+    "native": {
+     "digits": "۰۱۲۳۴۵۶۷۸۹",
+     "decimal": "٫",
+     "group": "٬",
+     "minus": "‎−"
+    }
+   }
+  },
+  "ar-EG": {
+   "name": "Arabic (Egypt)",
+   "word": "الإجابة",
+   "word_source": "numglot, awaiting native review",
+   "full_stop": ".",
+   "indian_grouping": false,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ".",
+     "group": ",",
+     "minus": "‎-"
+    },
+    "native": {
+     "digits": "٠١٢٣٤٥٦٧٨٩",
+     "decimal": "٫",
+     "group": "٬",
+     "minus": "؜-"
+    }
+   }
+  },
+  "hi": {
+   "name": "Hindi",
+   "word": "उत्तर",
+   "word_source": "numglot, awaiting native review",
+   "full_stop": "।",
+   "indian_grouping": true,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ".",
+     "group": ",",
+     "minus": "-"
+    },
+    "native": {
+     "digits": "०१२३४५६७८९",
+     "decimal": ".",
+     "group": ",",
+     "minus": "-"
+    }
+   }
+  },
+  "pt-BR": {
+   "name": "Portuguese (Brazil)",
+   "word": "Resposta",
+   "word_source": "numglot, awaiting native review",
+   "full_stop": ".",
+   "indian_grouping": false,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ",",
+     "group": ".",
+     "minus": "-"
+    }
+   }
+  },
+  "tr": {
+   "name": "Turkish",
+   "word": "Cevap",
+   "word_source": "numglot, awaiting native review",
+   "full_stop": ".",
+   "indian_grouping": false,
+   "styles": {
+    "latin": {
+     "digits": "0123456789",
+     "decimal": ",",
+     "group": ".",
+     "minus": "-"
+    }
+   }
+  }
+ }
+}
