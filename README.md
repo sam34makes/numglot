@@ -48,6 +48,19 @@ use Bengali digits, and German uses a decimal comma 48 times where English uses 
 [All results](results/RESULTS.md) cover nine graders from seven tools, plus the simple regex grader
 many projects write, on 2,080 constructed cases in 15 languages.
 
+## Paper
+
+I used numglot in a small pilot study on dosing questions. Three language models answered 20
+invented questions in English, Italian and Persian. All 167 answers were correct, but in Italian
+six of the nine grader configurations accepted only 19 of 60, because the answers used a decimal
+comma.
+
+> Hashemi, A. (2026). *When the Grader Misreads the Dose: Decimal Commas and Persian Digits Change
+> Automatic Scores for Language Models on Dosing Questions*. Zenodo.
+> [doi.org/10.5281/zenodo.25617261](https://doi.org/10.5281/zenodo.25617261)
+
+It is a preprint and has not been peer reviewed. The data and questions are on the same page.
+
 ## Test your own grader
 
 A grader is any function that takes the model's output and the target:
