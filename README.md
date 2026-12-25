@@ -66,7 +66,10 @@ def check(output, target):
 $ numglot audit mygrader:check --locales it,fa
 ```
 
-The exit code is 1 when a failure is found, so it works in CI. In pytest:
+The exit code is 1 when a failure is found, so it works in CI. It is also 1 when the audit proves
+nothing: the grader crashes, returns something other than true or false (`None`, a tuple, an
+`async` result), or gives every answer the same mark. There is no timeout, so a grader that hangs
+will hang the audit too. In pytest:
 
 ```python
 from numglot import assert_reads

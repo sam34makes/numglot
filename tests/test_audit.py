@@ -1,4 +1,6 @@
+import importlib
 import json
+import sys
 
 import pytest
 
@@ -82,6 +84,46 @@ def test_a_crash_is_reported_and_gives_no_credit():
     report = audit(broken, ["it"])
     assert report.failures == []
     assert report.total().not_comparable == len(report.results)
+
+
+async def async_grader(output, target):
+    return last_number(output, target)
+
+
+@pytest.mark.parametrize(
+    "grader",
+    [
+        lambda o, t: None,
+        lambda o, t: (last_number(o, t), "reason"),
+        lambda o, t: {"correct": last_number(o, t)},
+        lambda o, t: "correct" if last_number(o, t) else "incorrect",
+        lambda o, t: float("nan"),
+        grade,  # returns a Verdict, and every Verdict is truthy
+        async_grader,
+        lambda o: True,
+        "not a function",
+        lambda o, t: sys.exit(0),
+        lambda o, t: True,
+        lambda o, t: False,
+    ],
+)
+@pytest.mark.filterwarnings("ignore:coroutine")
+def test_a_grader_that_gives_no_usable_marks_does_not_pass(grader, tmp_path, monkeypatch):
+    with pytest.raises(AssertionError, match="proves nothing"):
+        assert_reads(grader, ["it", "fa"])
+    (tmp_path / "unusable.py").write_text("")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.syspath_prepend(str(tmp_path))
+    monkeypatch.setattr(importlib.import_module("unusable"), "check", grader, raising=False)
+    assert main(["audit", "unusable:check", "--locales", "it"]) == 1
+    assert main(["audit", "unusable:check", "--locales", "it", "--exit-zero"]) == 0
+    sys.modules.pop("unusable")
+
+
+def test_scores_of_one_and_zero_count_as_marks():
+    report = audit(lambda o, t: float(last_number(o, t)), ["it", "fa"])
+    assert not report.errors
+    assert report.failures == audit(last_number, ["it", "fa"]).failures
 
 
 def test_counts_add_up():

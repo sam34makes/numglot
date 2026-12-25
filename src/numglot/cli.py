@@ -89,14 +89,16 @@ def main(argv: Sequence[str] | None = None) -> int:
                 grader, args.locales, name=args.grader, pass_locale=pass_locale or args.with_locale
             )
         print(FORMATS[args.format](report))
-        return 0 if args.exit_zero or not report.failures else 1
+        if report.problem:
+            print(f"numglot: not a pass: {report.problem}", file=sys.stderr)
+        return 0 if args.exit_zero or not (report.failures or report.problem) else 1
     if args.command == "demo":
         report = audit(TOOLS["last-number"].load(), args.locales, name="last-number")
         print(as_text(report))
         print("\nTest your own: numglot audit yourmodule:yourfunction")
     elif args.command == "graders":
         for tool in TOOLS.values():
-            print(f"{tool.name:15}{tool.package:28}{tool.what}")
+            print(f"{tool.name:18}{tool.package:28}{tool.what}")
     elif args.command == "locales":
         from decimal import Decimal
 
