@@ -9,3 +9,13 @@ version: 0.1.0
 date-released: "2026-12-22"
 license: MIT
 repository-code: https://github.com/sam34makes/numglot
+references:
+  - type: article
+    title: "When the Grader Misreads the Dose: Decimal Commas and Persian Digits Change Automatic Scores for Language Models on Dosing Questions"
+    authors:
+      - family-names: Hashemi
+        given-names: Amir
+        orcid: https://orcid.org/0009-0005-6665-2153
+    year: 2026
+    doi: 10.5281/zenodo.25617261
+    notes: Preprint, not peer reviewed
