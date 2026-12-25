@@ -36,6 +36,7 @@ graded them with the published code of popular tools. A fair grader gives 250.
 | math-verify 0.9.0 | **0** | **0** | **0** | 227 | 227 |
 | lighteval 0.13.0, multilingual extractive match | **0** | **0** | **0** | 227 | 227 |
 | Inspect 0.3.298, `match(numeric=True)` | 250 | 250 | 250 | 227 | 227 |
+| OpenCompass, MGSM | **0** | **0** | **0** | 227 | 227 |
 | OpenCompass, GSM8K | 248 | 250 | 250 | 227 | 227 |
 
 All of them give 250 when the same answers use English digits and commas.
@@ -45,7 +46,19 @@ answer in Latin digits, and prompts often ask for them. It shows what happens wh
 People do write this way: in the human translations of MGSM's questions, 96 of 821 Bengali numbers
 use Bengali digits, and German uses a decimal comma 48 times where English uses a point 46 times.
 
-[All results](results/RESULTS.md) cover nine graders from seven tools, plus the simple regex grader
+**Not every row is what the tool runs on MGSM.** lm-eval, simple-evals, OpenCompass MGSM and Inspect
+are: [Inspect's MGSM task](https://github.com/UKGovernmentBEIS/inspect_evals/blob/main/src/inspect_evals/mgsm/mgsm.py)
+uses `match(numeric=True)`. The HELM and OpenCompass GSM8K rows are the graders those tools use for GSM8K.
+math-verify and the lighteval metric are general maths graders, and lighteval's
+[own MGSM tasks](https://github.com/huggingface/lighteval/blob/v0.13.0/src/lighteval/tasks/multilingual/tasks/mgsm.py)
+use exact match, which is not tested here.
+
+**Settings change results.** Each grader runs with the settings named in the table and its other
+defaults. In Inspect, `numeric=True` is not the default. lm-eval reads German `1.500` only because its
+MGSM settings ignore punctuation, which also makes `1.8` match `18`
+([#4753](https://github.com/EleutherAI/lm-evaluation-harness/issues/4753)).
+
+[All results](results/RESULTS.md) cover ten graders from seven tools, plus the simple regex grader
 many projects write, on 2,080 constructed cases in 15 languages.
 
 ## Test your own grader
