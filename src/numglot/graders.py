@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from .audit import Grader
-from .locales import get_locale
+from .locales import LOCALES, get_locale
 from .reading import Verdict, grade
 
 
@@ -193,6 +193,22 @@ def _opencompass() -> Grader:
     return opencompass
 
 
+def _opencompass_mgsm() -> Grader:
+    names = ("mgsm_postprocess", "_normalize_answer", "MGSM_Evaluator")
+    code = _functions("NUMGLOT_OPENCOMPASS_MGSM", *names)
+    # The tool looks up the language's answer word here, so give it numglot's.
+    code["LANG_TO_ANSWER_PREFIX"] = {c: locale.word for c, locale in LOCALES.items()}
+    evaluator = code["MGSM_Evaluator"]()
+
+    def opencompass_mgsm(output: str, target: str, locale: str) -> bool:
+        word = get_locale(locale).word
+        text = output if word in output else f"{word}: {output}"
+        answer = code["mgsm_postprocess"](text, locale)
+        return bool(evaluator.score([answer], [target])["accuracy"] == 100)
+
+    return opencompass_mgsm
+
+
 _MGSM = "mgsm/native_cot/mgsm_native_cot_de.yaml"
 TOOLS = {
     t.name: t
@@ -207,6 +223,13 @@ TOOLS = {
         Tool("lighteval", "lighteval", "Multilingual extractive match", _lighteval, True),
         Tool("simple-evals", "openai/simple-evals", "MGSM parse and score", _simple_evals, True),
         Tool("opencompass", "open-compass/opencompass", "GSM8K parse and score", _opencompass),
+        Tool(
+            "opencompass-mgsm",
+            "open-compass/opencompass",
+            "MGSM parse and score",
+            _opencompass_mgsm,
+            True,
+        ),
         Tool("numglot", "numglot", "grade() with the locale given", _numglot, True),
     )
 }

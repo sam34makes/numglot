@@ -29,6 +29,7 @@ TOOLS = {
     "lighteval": ("lighteval 0.13.0", ["lighteval==0.13.0"]),
     "simple-evals": ("commit 652c89d", []),
     "opencompass": ("commit 88cc770", []),
+    "opencompass-mgsm": ("commit 88cc770", []),
 }
 MGSM = "https://github.com/google-research-datasets/MGSM-Rev2"
 MGSM_COMMIT = "5f091ed"
@@ -36,6 +37,9 @@ SOURCES = {
     "NUMGLOT_SIMPLE_EVALS_MGSM": f"{RAW}/openai/simple-evals/652c89d/mgsm_eval.py",
     "NUMGLOT_OPENCOMPASS_GSM8K": (
         f"{RAW}/open-compass/opencompass/88cc770/opencompass/datasets/gsm8k.py"
+    ),
+    "NUMGLOT_OPENCOMPASS_MGSM": (
+        f"{RAW}/open-compass/opencompass/88cc770/opencompass/datasets/mgsm.py"
     ),
 }
 
@@ -116,6 +120,8 @@ def main():
         "",
         "The 250 real answers of MGSM-Rev2, each written correctly in the language's own number",
         "format, out of 250. `english` writes the same answers with English digits and commas.",
+        "Where `lowest english` is below 250, the grader also fails some English numbers, so a",
+        "low score is not only about the number format. For `inspect-math`: German and Spanish.",
         "",
     ]
     columns = [(c, s) for c, styles in perfect["last-number"].items() for s in styles]

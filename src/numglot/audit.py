@@ -9,7 +9,9 @@ from dataclasses import dataclass, field
 from .cases import Case, build_cases
 
 Grader = Callable[..., bool]
-"""``grader(output, target)`` returns True for a correct mark.
+"""``grader(output, target)`` returns True for a correct mark and False for a wrong one.
+
+1 and 0 also work. Anything else, such as None or a tuple, counts as a crash.
 
 With ``pass_locale=True`` it is called as ``grader(output, target, locale)``.
 """
@@ -79,6 +81,18 @@ class Report:
     def errors(self) -> Counter[str]:
         return Counter(r.error for r in self.results if r.error)
 
+    @property
+    def problem(self) -> str:
+        """Why a report without failures is still not a pass. Empty when it is one."""
+        total = self.total()
+        if self.errors:
+            return f"{sum(self.errors.values())} answers got no usable mark from the grader"
+        if self.results and not total.false_fails.total:
+            return "the grader accepts no right answer, not even in English"
+        if self.results and not total.false_passes.total:
+            return "the grader rejects no wrong answer, not even in English"
+        return ""
+
     def by_locale(self) -> dict[str, Row]:
         return self._rows(lambda case: f"{case.locale} {case.style}")
 
@@ -133,16 +147,23 @@ def audit(
 def _run(grader: Grader, *args: str) -> tuple[bool | None, str]:
     """A crash gives no credit, and never counts as a correct English twin."""
     try:
-        return bool(grader(*args)), ""
-    except Exception as exc:  # a grader may raise anything
+        mark = grader(*args)
+        if mark not in (True, False):  # bool() would turn (False, "why") into a pass
+            raise TypeError(f"the grader returned {type(mark).__name__}, not True or False")
+        return bool(mark), ""
+    except (Exception, SystemExit) as exc:  # a grader may raise anything
         return None, f"{type(exc).__name__}: {str(exc)[:80]}"
 
 
 def assert_reads(
     grader: Grader, locales: Sequence[str] | None = None, *, pass_locale: bool = False
 ) -> None:
-    """Fail a test when the grader misreads any locale. For use in pytest."""
-    failures = audit(grader, locales, pass_locale=pass_locale).failures
+    """Fail a test when the grader misreads any locale. For use in pytest.
+
+    It also fails when the grader crashes, or gives every answer the same mark.
+    """
+    report = audit(grader, locales, pass_locale=pass_locale)
+    failures = report.failures
     if failures:
         shown = "\n".join(
             f"  {r.case.text!r} against {r.case.target!r}: "
@@ -151,3 +172,6 @@ def assert_reads(
         )
         more = f"\n  and {len(failures) - 10} more" if len(failures) > 10 else ""
         raise AssertionError(f"{len(failures)} locale failures:\n{shown}{more}")
+    if report.problem:
+        errors = "".join(f"\n  {count} x {e}" for e, count in report.errors.most_common(3))
+        raise AssertionError(f"This audit proves nothing: {report.problem}{errors}")

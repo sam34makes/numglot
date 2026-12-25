@@ -18,6 +18,7 @@ cases, so the rates show which formats break a grader, not how often models writ
 | lighteval | lighteval 0.13.0 | 76% (354/466) | 2% (26/1150) | 253 |
 | simple-evals | commit 652c89d | 97% (550/565) | 7% (80/1195) | 100 |
 | opencompass | commit 88cc770 | 78% (480/615) | 24% (300/1245) | 0 |
+| opencompass-mgsm | commit 88cc770 | 97% (550/565) | 7% (80/1195) | 100 |
 
 ## By feature: right answers rejected
 
@@ -33,6 +34,7 @@ cases, so the rates show which formats break a grader, not how often models writ
 | lighteval | 48/48 | 274/274 | 28/140 | 4/4 |
 | simple-evals | 45/60 | 330/330 | 175/175 | – |
 | opencompass | 60/60 | 240/370 | 175/175 | 5/10 |
+| opencompass-mgsm | 45/60 | 330/330 | 175/175 | – |
 
 ## By feature: wrong answers accepted
 
@@ -48,6 +50,7 @@ cases, so the rates show which formats break a grader, not how often models writ
 | lighteval | 20/120 | 0/570 | 6/455 | 0/5 |
 | simple-evals | 10/120 | 0/620 | 70/455 | – |
 | opencompass | 45/120 | 75/660 | 175/455 | 5/10 |
+| opencompass-mgsm | 10/120 | 0/620 | 70/455 | – |
 
 ## By locale: right answers rejected
 
@@ -63,6 +66,7 @@ cases, so the rates show which formats break a grader, not how often models writ
 | lighteval | 4/4 | 36/36 | 8/24 | 8/24 | 12/28 | 45/45 | 12/28 | 4/4 | 36/36 | 36/36 | 45/45 | 8/24 | – | – | 4/4 | 40/40 | 4/4 | 36/36 | 8/24 | 8/24 |
 | simple-evals | 0/5 | 40/40 | 30/30 | 30/30 | 35/35 | 40/40 | 35/35 | 0/5 | 40/40 | 40/40 | 40/40 | 30/30 | – | 45/45 | – | 45/45 | 0/5 | 40/40 | 30/30 | 30/30 |
 | opencompass | 5/5 | 30/45 | 30/30 | 30/30 | 35/35 | 25/45 | 35/35 | 5/5 | 30/45 | 25/45 | 25/45 | 30/30 | 5/5 | 40/50 | 0/5 | 35/50 | 5/5 | 30/45 | 30/30 | 30/30 |
+| opencompass-mgsm | 0/5 | 40/40 | 30/30 | 30/30 | 35/35 | 40/40 | 35/35 | 0/5 | 40/40 | 40/40 | 40/40 | 30/30 | – | 45/45 | – | 45/45 | 0/5 | 40/40 | 30/30 | 30/30 |
 
 ## By locale: wrong answers accepted
 
@@ -78,11 +82,14 @@ cases, so the rates show which formats break a grader, not how often models writ
 | lighteval | 0/10 | 0/80 | 0/75 | 0/75 | 13/85 | 0/80 | 13/85 | 0/10 | 0/80 | 0/80 | 0/80 | 0/75 | – | – | 0/5 | 0/90 | 0/10 | 0/80 | 0/75 | 0/75 |
 | simple-evals | 0/10 | 0/75 | 10/75 | 10/75 | 15/85 | 0/75 | 15/85 | 0/10 | 0/75 | 0/75 | 0/75 | 10/75 | – | 0/85 | – | 0/85 | 0/10 | 0/75 | 10/75 | 10/75 |
 | opencompass | 0/10 | 0/80 | 30/75 | 30/75 | 35/85 | 0/80 | 35/85 | 0/10 | 0/80 | 0/80 | 0/80 | 30/75 | 5/5 | 40/90 | 0/5 | 35/90 | 0/10 | 0/80 | 30/75 | 30/75 |
+| opencompass-mgsm | 0/10 | 0/75 | 10/75 | 10/75 | 15/85 | 0/75 | 15/85 | 0/10 | 0/75 | 0/75 | 0/75 | 10/75 | – | 0/85 | – | 0/85 | 0/10 | 0/75 | 10/75 | 10/75 |
 
 ## A perfect model on MGSM
 
 The 250 real answers of MGSM-Rev2, each written correctly in the language's own number
 format, out of 250. `english` writes the same answers with English digits and commas.
+Where `lowest english` is below 250, the grader also fails some English numbers, so a
+low score is not only about the number format. For `inspect-math`: German and Spanish.
 
 | Grader | bn latin | bn native | te latin | te native | th latin | th native | ja latin | ja fullwidth | zh latin | zh fullwidth | de latin | es latin | fr latin | ru latin | lowest english |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -96,6 +103,7 @@ format, out of 250. `english` writes the same answers with English digits and co
 | lighteval | 248 | 0 | 248 | 0 | 250 | 0 | 250 | 0 | 250 | 0 | 227 | 240 | 227 | 227 | 250 |
 | simple-evals | 250 | 0 | 250 | 0 | 250 | 0 | 250 | 0 | 250 | 0 | 227 | 240 | 227 | 227 | 250 |
 | opencompass | 248 | 248 | 248 | 248 | 250 | 250 | 250 | 250 | 250 | 250 | 227 | 240 | 227 | 227 | 250 |
+| opencompass-mgsm | 250 | 0 | 250 | 0 | 250 | 0 | 250 | 0 | 250 | 0 | 227 | 240 | 227 | 227 | 250 |
 
 ## Crashes
 
