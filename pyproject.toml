@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "numglot"
-version = "0.1.0"
+version = "0.2.0"
 description = "Find out whether your LLM grader can read 2,5 and ۴۲"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -26,6 +26,7 @@ numglot = "numglot.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/sam34makes/numglot"
+Changelog = "https://github.com/sam34makes/numglot/blob/main/CHANGELOG.md"
 Issues = "https://github.com/sam34makes/numglot/issues"
 
 [dependency-groups]

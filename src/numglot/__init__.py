@@ -5,7 +5,7 @@ from .cases import Case, build_cases
 from .locales import LOCALES
 from .reading import Verdict, find_numerals, grade, readings
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = [
     "LOCALES",
     "Case",

@@ -10,7 +10,7 @@ numglot tests your grader in 15 languages. It has no dependencies, calls no
 model and needs no API key.
 
 ```console
-$ pip install git+https://github.com/sam34makes/numglot
+$ pip install numglot
 $ numglot demo
 numglot: last-number
 
@@ -58,7 +58,7 @@ defaults. In Inspect, `numeric=True` is not the default. lm-eval reads German `1
 MGSM settings ignore punctuation, which also makes `1.8` match `18`
 ([#4753](https://github.com/EleutherAI/lm-evaluation-harness/issues/4753)).
 
-[All results](results/RESULTS.md) cover ten graders from seven tools, plus the simple regex grader
+[All results](https://github.com/sam34makes/numglot/blob/main/results/RESULTS.md) cover ten graders from seven tools, plus the simple regex grader
 many projects write, on 2,080 constructed cases in 15 languages.
 
 ## Paper
@@ -150,7 +150,7 @@ Separators, digits, grouping and minus signs come from
 
 The word for "answer" comes from OpenAI's simple-evals for 11 languages. In Persian, Arabic, Hindi,
 Italian, Portuguese and Turkish it is mine and **still needs a native reviewer**. Corrections are
-very welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+very welcome. See [CONTRIBUTING.md](https://github.com/sam34makes/numglot/blob/main/CONTRIBUTING.md).
 
 ## Related work
 

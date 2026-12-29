@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Hashemi
     given-names: Amir
-version: 0.1.0
-date-released: "2026-12-22"
+version: 0.2.0
+date-released: "2026-12-29"
 license: MIT
 repository-code: https://github.com/sam34makes/numglot
 references:
