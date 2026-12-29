@@ -24,6 +24,8 @@ WORDS = {
     "th": ("คำตอบ", SE), "zh": ("答案", SE), "it": ("Risposta", DRAFT),
     "fa": ("پاسخ", DRAFT), "ar_EG": ("الإجابة", DRAFT), "hi": ("उत्तर", DRAFT),
     "pt_BR": ("Resposta", DRAFT), "tr": ("Cevap", DRAFT),
+    "pl": ("Odpowiedź", DRAFT), "uk": ("Відповідь", DRAFT), "nl": ("Antwoord", DRAFT),
+    "el": ("Απάντηση", DRAFT), "id": ("Jawaban", DRAFT), "vi": ("Đáp án", DRAFT),
 }  # fmt: skip
 FULL_STOP = {"ja": "。", "zh": "。", "hi": "।", "bn": "।"}
 FULLWIDTH = "０１２３４５６７８９"
